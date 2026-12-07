@@ -38,7 +38,7 @@ class SC_EDITOR_EXPORT SdaiSection_language  :    public SDAI_Application_instan
 
 };
 
-inline SdaiSection_language *
+inline SDAI_Application_instance *
 create_SdaiSection_language() {
     return  new SdaiSection_language ;
 }
@@ -79,7 +79,7 @@ class SC_EDITOR_EXPORT SdaiFile_population  :    public SDAI_Application_instanc
 
 };
 
-inline SdaiFile_population *
+inline SDAI_Application_instance *
 create_SdaiFile_population() {
     return  new SdaiFile_population ;
 }
@@ -139,7 +139,7 @@ class SC_EDITOR_EXPORT SdaiFile_name  :    public SDAI_Application_instance {
 
 };
 
-inline SdaiFile_name *
+inline SDAI_Application_instance *
 create_SdaiFile_name() {
     return  new SdaiFile_name ;
 }
@@ -175,7 +175,7 @@ class SC_EDITOR_EXPORT SdaiSection_context  :    public SDAI_Application_instanc
 
 };
 
-inline SdaiSection_context *
+inline SDAI_Application_instance *
 create_SdaiSection_context() {
     return  new SdaiSection_context ;
 }
@@ -210,7 +210,7 @@ class SC_EDITOR_EXPORT SdaiFile_description  :    public SDAI_Application_instan
 
 };
 
-inline SdaiFile_description *
+inline SDAI_Application_instance *
 create_SdaiFile_description() {
     return  new SdaiFile_description ;
 }
@@ -241,7 +241,7 @@ class SC_EDITOR_EXPORT SdaiFile_schema  :    public SDAI_Application_instance {
 
 };
 
-inline SdaiFile_schema *
+inline SDAI_Application_instance *
 create_SdaiFile_schema() {
     return  new SdaiFile_schema ;
 }
