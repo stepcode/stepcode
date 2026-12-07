@@ -777,7 +777,7 @@ void SCHEMAprint( Schema schema, FILES * files, void * complexCol, int suffix ) 
     fprintf( libfile,
              "\n#ifdef  SC_LOGGING \n"
              "#include <fstream.h>\n"
-             "    extern ofstream *logStream;\n"
+             "    extern std::ofstream *logStream;\n"
              "#define SCLLOGFILE \"scl.log\"\n"
              "#endif \n" );
 
