@@ -140,6 +140,14 @@ add_test(test_long_enum_value ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_${m
   ${CMAKE_CURRENT_BINARY_DIR}/long_enum_value.p21)
 set_tests_properties(test_long_enum_value PROPERTIES DEPENDS build_cpp_sdai_${mid} LABELS exchange_file WILL_FAIL TRUE)
 
+#an entity name longer than BUFSIZ in a complex instance is reported as invalid
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/long_complex_name.p21 "${P21_FILE_HEAD}${mid}${P21_FILE_MID}
+#1=(A()${long_word}());
+${P21_FILE_TAIL}")
+add_test(test_long_complex_name ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_${mid}
+  ${CMAKE_CURRENT_BINARY_DIR}/long_complex_name.p21)
+set_tests_properties(test_long_complex_name PROPERTIES DEPENDS build_cpp_sdai_${mid} LABELS exchange_file WILL_FAIL TRUE)
+
 SCHEMA_CMLIST(${SC_SOURCE_DIR}/test/unitary_schemas/select_segfault_2.exp)
 add_test( test_select_segfault_2 ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_select_segfault_2
                                ${CMAKE_CURRENT_SOURCE_DIR}/select_segfault_2.stp )

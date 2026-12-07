@@ -80,7 +80,9 @@ class SC_CORE_EXPORT EntNode {
 
     public:
         EntNode( const char * nm = "" ) : next( 0 ), mark( NOMARK ), multSupers( 0 ) {
-            StrToLower( nm, name );
+            std::string lower;
+            strncpy( name, StrToLower( nm, lower ), sizeof( name ) - 1 );
+            name[sizeof( name ) - 1] = '\0';
         }
         EntNode( const char ** );                ///< given a list, create a linked list of EntNodes
         ~EntNode() {
