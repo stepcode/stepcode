@@ -108,6 +108,9 @@ Severity EntityAggregate::ReadValue( std::istream & in, ErrorDescriptor * err,
         if( ( c != ',' ) && ( c != ')' ) ) {
             // cannot recover so give up and let STEPattribute recover
             err->GreaterSeverity( SEVERITY_INPUT_ERROR );
+            if( free_item ) {
+                delete item;
+            }
             return SEVERITY_INPUT_ERROR;
         }
     }
