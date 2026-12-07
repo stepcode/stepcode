@@ -16,7 +16,6 @@
 #include <sc_export.h>
 #include <string>
 #include <iostream>
-using namespace std;
 
 #define _POC_  " report problem to scl-dev at groups.google.com"
 
