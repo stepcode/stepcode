@@ -689,7 +689,10 @@ const char * GetKeyword( std::istream & in, const char * delims, ErrorDescriptor
     static std::string str;
 
     str = "";
-    in.get( c );
+    if( !in.get( c ) ) {
+        // nothing left to read, so c holds no character
+        return const_cast<char *>( str.c_str() );
+    }
     while( !( ( isspace( c ) ) || ( strchr( delims, c ) ) ) ) {
         //check to see if the char is valid
         if( !( ( isupper( c ) ) ||
