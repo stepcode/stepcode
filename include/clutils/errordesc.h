@@ -67,13 +67,13 @@ class SC_UTILS_EXPORT ErrorDescriptor {
         Severity    _severity;
 
         static DebugLevel   _debug_level;
-        static ostream * _out; // note this will not be persistent
+        static std::ostream * _out; // note this will not be persistent
     public:
         ErrorDescriptor( Severity s    = SEVERITY_NULL,
                          DebugLevel d  = DEBUG_OFF );
         ~ErrorDescriptor( void );
 
-        void PrintContents( ostream & out = cout ) const;
+        void PrintContents( std::ostream & out = std::cout ) const;
 
         void ClearErrorMsg() {
             _severity = SEVERITY_NULL;
@@ -136,7 +136,7 @@ class SC_UTILS_EXPORT ErrorDescriptor {
         void debug_level( DebugLevel d )   {
             _debug_level = d;
         }
-        void SetOutput( ostream * o )      {
+        void SetOutput( std::ostream * o )      {
             _out = o;
         }
 } ;
