@@ -721,6 +721,10 @@ SDAI_Application_instance * STEPcomplex::Replicate() {
         STEPcomplex * seNew = new STEPcomplex( _registry,
                                                ( const std::string ** )nameList,
                                                1111 );
+        for( i = 0; nameList[i]; i++ ) {
+            delete nameList[i];
+        }
+        delete [] nameList;
         seNew -> CopyAs( this );
         return seNew;
 
