@@ -59,7 +59,7 @@ SingleLinkNode * LOGICALS::NewNode() {
     return new EnumNode( new SDAI_LOGICAL );
 }
 
-LOGICALS * create_LOGICALS() {
+STEPaggregate * create_LOGICALS() {
     return new LOGICALS;
 }
 
@@ -73,7 +73,7 @@ SingleLinkNode * BOOLEANS::NewNode() {
     return new EnumNode( new SDAI_BOOLEAN );
 }
 
-BOOLEANS * create_BOOLEANS() {
+STEPaggregate * create_BOOLEANS() {
     return new BOOLEANS ;
 }
 

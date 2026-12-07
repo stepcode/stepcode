@@ -252,11 +252,11 @@ AGGREGATE TYPES
 
 ******************************************************************************/
 
-inline SDAI_BOOLEAN * create_BOOLEAN() {
+inline SDAI_Enum * create_BOOLEAN() {
     return new SDAI_BOOLEAN ;
 }
 
-inline SDAI_LOGICAL * create_LOGICAL() {
+inline SDAI_Enum * create_LOGICAL() {
     return new SDAI_LOGICAL ;
 }
 

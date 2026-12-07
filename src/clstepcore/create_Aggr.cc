@@ -1,34 +1,34 @@
 #include "clstepcore/create_Aggr.h"
 #include "clstepcore/STEPaggregate.h"
 
-EnumAggregate * create_EnumAggregate() {
+STEPaggregate * create_EnumAggregate() {
     return new EnumAggregate;
 }
 
-GenericAggregate * create_GenericAggregate() {
+STEPaggregate * create_GenericAggregate() {
     return new GenericAggregate;
 }
 
-EntityAggregate * create_EntityAggregate() {
+STEPaggregate * create_EntityAggregate() {
     return new EntityAggregate;
 }
 
-SelectAggregate * create_SelectAggregate() {
+STEPaggregate * create_SelectAggregate() {
     return new SelectAggregate;
 }
 
-StringAggregate * create_StringAggregate() {
+STEPaggregate * create_StringAggregate() {
     return new StringAggregate;
 }
 
-BinaryAggregate * create_BinaryAggregate() {
+STEPaggregate * create_BinaryAggregate() {
     return new BinaryAggregate;
 }
 
-RealAggregate * create_RealAggregate() {
+STEPaggregate * create_RealAggregate() {
     return new RealAggregate;
 }
 
-IntAggregate * create_IntAggregate() {
+STEPaggregate * create_IntAggregate() {
     return new IntAggregate;
 }

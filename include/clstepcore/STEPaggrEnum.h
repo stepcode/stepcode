@@ -35,7 +35,7 @@ typedef        LOGICALS  *   LogicalsH;
 typedef        LOGICALS  *   LOGICALS_ptr;
 typedef  const LOGICALS  *   LOGICALS_ptr_c;
 typedef        LOGICALS_ptr  LOGICALS_var;
-SC_CORE_EXPORT LOGICALS * create_LOGICALS();
+SC_CORE_EXPORT STEPaggregate * create_LOGICALS();
 
 
 class SC_CORE_EXPORT BOOLEANS  : public EnumAggregate {
@@ -50,7 +50,7 @@ typedef        BOOLEANS  *   BOOLEANS_ptr;
 typedef  const BOOLEANS  *   BOOLEANS_ptr_c;
 typedef        BOOLEANS_ptr  BOOLEANS_var;
 
-SC_CORE_EXPORT BOOLEANS * create_BOOLEANS();
+SC_CORE_EXPORT STEPaggregate * create_BOOLEANS();
 
 
 /**

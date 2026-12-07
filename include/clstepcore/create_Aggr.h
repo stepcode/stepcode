@@ -27,21 +27,21 @@ typedef BinaryAggregate * ( * BinaryAggregateCreator )();
 typedef RealAggregate * ( * RealAggregateCreator )();
 typedef IntAggregate * ( * IntAggregateCreator )();
 
-SC_CORE_EXPORT EnumAggregate * create_EnumAggregate();
+SC_CORE_EXPORT STEPaggregate * create_EnumAggregate();
 
-SC_CORE_EXPORT GenericAggregate * create_GenericAggregate();
+SC_CORE_EXPORT STEPaggregate * create_GenericAggregate();
 
-SC_CORE_EXPORT EntityAggregate * create_EntityAggregate();
+SC_CORE_EXPORT STEPaggregate * create_EntityAggregate();
 
-SC_CORE_EXPORT SelectAggregate * create_SelectAggregate();
+SC_CORE_EXPORT STEPaggregate * create_SelectAggregate();
 
-SC_CORE_EXPORT StringAggregate * create_StringAggregate();
+SC_CORE_EXPORT STEPaggregate * create_StringAggregate();
 
-SC_CORE_EXPORT BinaryAggregate * create_BinaryAggregate();
+SC_CORE_EXPORT STEPaggregate * create_BinaryAggregate();
 
-SC_CORE_EXPORT RealAggregate * create_RealAggregate();
+SC_CORE_EXPORT STEPaggregate * create_RealAggregate();
 
-SC_CORE_EXPORT IntAggregate * create_IntAggregate();
+SC_CORE_EXPORT STEPaggregate * create_IntAggregate();
 
 typedef SDAI_Integer( *boundCallbackFn )( SDAI_Application_instance * );
 
