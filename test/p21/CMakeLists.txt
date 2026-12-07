@@ -148,6 +148,19 @@ add_test(test_long_complex_name ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_$
   ${CMAKE_CURRENT_BINARY_DIR}/long_complex_name.p21)
 set_tests_properties(test_long_complex_name PROPERTIES DEPENDS build_cpp_sdai_${mid} LABELS exchange_file WILL_FAIL TRUE)
 
+#a complex instance with more entity names than the reader holds is reported
+set(many_names "")
+foreach(i RANGE 69)
+  set(many_names "${many_names}A()")
+endforeach(i RANGE 69)
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/many_complex_names.p21 "${P21_FILE_HEAD}${mid}${P21_FILE_MID}
+#1=(${many_names});
+${P21_FILE_TAIL}")
+add_test(test_many_complex_names ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_${mid}
+  ${CMAKE_CURRENT_BINARY_DIR}/many_complex_names.p21)
+set_tests_properties(test_many_complex_names PROPERTIES DEPENDS build_cpp_sdai_${mid} LABELS exchange_file
+  PASS_REGULAR_EXPRESSION "Too many entity names")
+
 SCHEMA_CMLIST(${SC_SOURCE_DIR}/test/unitary_schemas/select_segfault_2.exp)
 add_test( test_select_segfault_2 ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_select_segfault_2
                                ${CMAKE_CURRENT_SOURCE_DIR}/select_segfault_2.stp )

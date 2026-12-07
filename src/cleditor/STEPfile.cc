@@ -1020,7 +1020,7 @@ SDAI_Application_instance * STEPfile::CreateSubSuperInstance( std::istream & in,
     ErrorDescriptor err; // used to catch error msgs
 
     const int enaSize = 64;
-    std::string * entNmArr[enaSize]; // array of entity type names
+    std::string * entNmArr[enaSize + 1]; // array of entity type names, null terminated
     int enaIndex = 0;
 
     in >> std::ws;
@@ -1049,6 +1049,15 @@ SDAI_Application_instance * STEPfile::CreateSubSuperInstance( std::istream & in,
         }
     }
     entNmArr[enaIndex] = 0;
+    if( in.good() && ( c != ')' ) ) {
+        // entNmArr is full and the record has more names
+        e.severity( SEVERITY_WARNING );
+        e.UserMsg( "Too many entity names in complex entity" );
+        for( enaIndex = 0; entNmArr[enaIndex] != 0; enaIndex++ ) {
+            delete entNmArr[enaIndex];
+        }
+        return ENTITY_NULL;
+    }
     schnm = schemaName();
 
     obj = new STEPcomplex( &_reg, ( const std::string ** )entNmArr, fileid, schnm.c_str() );
