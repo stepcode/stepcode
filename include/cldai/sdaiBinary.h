@@ -3,6 +3,9 @@
 
 #include <string>
 
+#include <sc_export.h>
+#include "clutils/errordesc.h"
+
 /*
 * NIST STEP Core Class Library
 * clstepcore/sdaiBinary.h

@@ -15,6 +15,8 @@
 #include <iostream>
 #include <sc_export.h>
 
+#include "clutils/errordesc.h"
+
 class SC_DAI_EXPORT SDAI_Enum {
         friend     std::ostream & operator<< ( std::ostream &, const SDAI_Enum & );
     protected:

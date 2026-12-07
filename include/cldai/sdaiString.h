@@ -15,6 +15,8 @@
 #include <string>
 #include <limits>
 
+#include "clutils/errordesc.h"
+
 
 class SC_DAI_EXPORT SDAI_String {
     private:
