@@ -968,7 +968,7 @@ Severity STEPfile::CreateScopeInstances( std::istream & in, SDAI_Application_ins
     in.putback( c );
     *scopelist = new SDAI_Application_instance_ptr [inscope.size()];
     for( size_t i = 0; i < inscope.size(); ++i ) {
-        *scopelist[i] = inscope[i];
+        ( *scopelist )[i] = inscope[i];
     }
 
     //check for "ENDSCOPE"
