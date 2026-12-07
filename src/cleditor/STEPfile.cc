@@ -1455,6 +1455,7 @@ Severity STEPfile::WriteExchangeFile( const std::string filename, int validate, 
 
     std::ostream * out =  OpenOutputFile( filename );
     if( _error.severity() < SEVERITY_WARNING ) {
+        CloseOutputFile( out );
         return _error.severity();
     }
     rval = WriteExchangeFile( *out, 0, 0, writeComments );
@@ -1822,6 +1823,7 @@ Severity STEPfile::WriteWorkingFile( const std::string filename, int clearError,
     }
     std::ostream * out =  OpenOutputFile( filename );
     if( _error.severity() < SEVERITY_WARNING ) {
+        CloseOutputFile( out );
         return _error.severity();
     }
     Severity rval = WriteWorkingFile( *out, 0, writeComments );
