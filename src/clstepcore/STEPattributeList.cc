@@ -44,7 +44,7 @@ STEPattribute & STEPattributeList::operator []( int n ) {
     // else - error case: return a static error object to avoid undefined behavior
     // The error object allows calling code to detect the error condition
     static STEPattribute errorAttr;
-    cerr << "\nERROR in STEP Core library:  " << __FILE__ <<  ":"
+    std::cerr << "\nERROR in STEP Core library:  " << __FILE__ <<  ":"
          << __LINE__ << "\n" << _POC_ << "\n\n";
     errorAttr.Error().AppendToDetailMsg( "STEPattributeList::operator[] - index out of bounds" );
     errorAttr.Error().severity( SEVERITY_BUG );
