@@ -161,6 +161,14 @@ add_test(test_many_complex_names ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_
 set_tests_properties(test_many_complex_names PROPERTIES DEPENDS build_cpp_sdai_${mid} LABELS exchange_file
   PASS_REGULAR_EXPRESSION "Too many entity names")
 
+#a complex instance with no entity names is reported
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/empty_complex_instance.p21 "${P21_FILE_HEAD}${mid}${P21_FILE_MID}
+#1=();
+${P21_FILE_TAIL}")
+add_test(test_empty_complex_instance ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_${mid}
+  ${CMAKE_CURRENT_BINARY_DIR}/empty_complex_instance.p21)
+set_tests_properties(test_empty_complex_instance PROPERTIES DEPENDS build_cpp_sdai_${mid} LABELS exchange_file WILL_FAIL TRUE)
+
 SCHEMA_CMLIST(${SC_SOURCE_DIR}/test/unitary_schemas/select_segfault_2.exp)
 add_test( test_select_segfault_2 ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_select_segfault_2
                                ${CMAKE_CURRENT_SOURCE_DIR}/select_segfault_2.stp )

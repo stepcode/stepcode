@@ -56,6 +56,13 @@ STEPcomplex::STEPcomplex( Registry * registry, const char ** names, int fileid,
  * search using the current name of each entity based on schnm.
  */
 void STEPcomplex::Initialize( const char ** names, const char * schnm ) {
+    if( !names[0] ) {
+        // An EntNode list needs at least one name
+        _error.severity( SEVERITY_WARNING );
+        _error.UserMsg( "No entity names found in instance" );
+        return;
+    }
+
     // Create an EntNode list consisting of all the names in the complex ent:
     EntNode * ents = new EntNode( names ),
     *eptr = ents, *prev = NULL, *enext;
