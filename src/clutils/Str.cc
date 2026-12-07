@@ -53,44 +53,41 @@ char * StrToLower( const char * strOld, char * strNew ) {
 }
 
 const char * StrToLower( const char * word, std::string & s ) {
-    char newword [BUFSIZ+1];
+    std::string newword;
     int i = 0;
 
     while( word [i] != '\0' ) {
-        newword [i] = ToLower( word [i] );
+        newword += ToLower( word [i] );
         ++i;
     }
-    newword [i] = '\0';
     s = newword;
     return const_cast<char *>( s.c_str() );
 }
 
 const char * StrToUpper( const char * word, std::string & s ) {
-    char newword [BUFSIZ+1];
+    std::string newword;
     int i = 0;
 
     while( word [i] != '\0' ) {
-        newword [i] = ToUpper( word [i] );
+        newword += ToUpper( word [i] );
         ++i;
     }
-    newword [i] = '\0';
     s = newword;
     return const_cast<char *>( s.c_str() );
 }
 
 const char * StrToConstant( const char * word, std::string & s ) {
-    char newword [BUFSIZ+1];
+    std::string newword;
     int i = 0;
 
     while( word [i] != '\0' ) {
         if( word [i] == '/' || word [i] == '.' ) {
-            newword [i] = '_';
+            newword += '_';
         } else {
-            newword [i] = ToUpper( word [i] );
+            newword += ToUpper( word [i] );
         }
         ++i;
     }
-    newword [i] = '\0';
     s = newword;
     return const_cast<char *>( s.c_str() );
 }

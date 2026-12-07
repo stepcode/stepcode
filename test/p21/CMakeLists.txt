@@ -126,6 +126,20 @@ INSTANCE_TEST(${mid} FAIL "AABB('z',2,.B.,1.2);"             )
 #p21read reports no errors on this one; I'm not certain whether that is right or wrong.
 #INSTANCE_TEST(${mid} FAIL "AABB(4,.BEE.,4.5);"               )
 
+#a word longer than BUFSIZ on any platform
+set(long_word "X")
+foreach(i RANGE 13)
+  set(long_word "${long_word}${long_word}")
+endforeach(i RANGE 13)
+
+#an enumeration value longer than BUFSIZ is reported as invalid
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/long_enum_value.p21 "${P21_FILE_HEAD}${mid}${P21_FILE_MID}
+#1=B(.${long_word}.);
+${P21_FILE_TAIL}")
+add_test(test_long_enum_value ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_${mid}
+  ${CMAKE_CURRENT_BINARY_DIR}/long_enum_value.p21)
+set_tests_properties(test_long_enum_value PROPERTIES DEPENDS build_cpp_sdai_${mid} LABELS exchange_file WILL_FAIL TRUE)
+
 SCHEMA_CMLIST(${SC_SOURCE_DIR}/test/unitary_schemas/select_segfault_2.exp)
 add_test( test_select_segfault_2 ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_select_segfault_2
                                ${CMAKE_CURRENT_SOURCE_DIR}/select_segfault_2.stp )
