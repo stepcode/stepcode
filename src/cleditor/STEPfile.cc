@@ -130,7 +130,9 @@ Severity STEPfile::ReadHeader( std::istream & in ) {
     //read the header instances
     while( !endsec ) {
         ReadTokenSeparator( in, &cmtStr );
-        if( in.eof() ) {
+        // A read past the end of the file sets failbit, and a putback()
+        // afterward clears eofbit, so eof() alone can miss the end.
+        if( in.eof() || in.fail() ) {
             _error.AppendToDetailMsg( "End of file reached in reading header section.\n" );
             _error.GreaterSeverity( SEVERITY_EXIT );
             delete im;
