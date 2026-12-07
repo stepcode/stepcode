@@ -104,7 +104,8 @@ class SC_CORE_EXPORT EntNode {
         }
         EntNode & operator= ( EntNode & ent );
         void Name( const char * nm ) {
-            strncpy( name, nm, BUFSIZ - 1 );
+            strncpy( name, nm, sizeof( name ) - 1 );
+            name[sizeof( name ) - 1] = '\0';
         }
         const char * Name() {
             return name;
