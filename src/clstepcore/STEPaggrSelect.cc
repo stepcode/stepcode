@@ -105,8 +105,14 @@ Severity SelectAggregate::ReadValue( std::istream & in, ErrorDescriptor * err,
         if( ( c != ',' ) && ( c != ')' ) ) {
             // cannot recover so give up and let STEPattribute recover
             err->GreaterSeverity( SEVERITY_INPUT_ERROR );
+            if( !assignVal ) {
+                delete item;
+            }
             return SEVERITY_INPUT_ERROR;
         }
+    }
+    if( !assignVal ) {
+        delete item;
     }
     if( c == ')' ) {
         _null = 0;
