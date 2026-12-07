@@ -820,6 +820,9 @@ SDAI_Application_instance * STEPfile::CreateInstance( std::istream & in, std::os
     if( c == '&' ) { // TODO check this out
         Severity s = CreateScopeInstances( in, &scopelist );
         if( s < SEVERITY_WARNING ) {
+            if( scopelist ) {
+                delete[] scopelist;
+            }
             return ENTITY_NULL;
         }
         ReadTokenSeparator( in );
@@ -836,6 +839,9 @@ SDAI_Application_instance * STEPfile::CreateInstance( std::istream & in, std::os
             out << "ERROR: instance #" << fileid
                 << " Illegal complex entity.\n"
                 << result.UserMsg() << ".\n\n";
+            if( scopelist ) {
+                delete[] scopelist;
+            }
             return ENTITY_NULL;
         }
     } else { // not a complex entity
