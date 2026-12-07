@@ -17,7 +17,6 @@
 #include <sc_export.h>
 #include <iostream>
 #include <fstream>
-using namespace std;
 #include "clutils/Str.h"
 
 #define LISTEND 999
