@@ -34,7 +34,7 @@ void setup() {
     TYPEinitialize();
 }
 
-int test_type_create_user_defined_tag() {
+int test_type_create_user_defined_tag(void) {
     Schema scope;
     Function f;
     Type t, g, chk;

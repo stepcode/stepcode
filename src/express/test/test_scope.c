@@ -37,7 +37,7 @@ void setup() {
     RESET_FAKE(EXPRESS_fail);
 }
 
-int test_scope_find() {
+int test_scope_find(void) {
     Schema scope;
     Type sel, ent_base, chk_sel;
     Entity ent, chk_ent;

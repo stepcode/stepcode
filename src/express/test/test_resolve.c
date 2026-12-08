@@ -67,7 +67,7 @@ void * SCOPEfind_handler(Scope scope, char * name, int type) {
     return DICTlookup(scope->symbol_table, name);
 }
 
-int test_exp_resolve_bad_func_call() {
+int test_exp_resolve_bad_func_call(void) {
     Schema scope;
     Symbol *func_id;
     Expression func_call;
@@ -86,7 +86,7 @@ int test_exp_resolve_bad_func_call() {
     return 0;
 }
 
-int test_exp_resolve_func_call() {
+int test_exp_resolve_func_call(void) {
     Schema scope;
     Symbol *func_id;
     Expression func_call;
@@ -113,7 +113,7 @@ Variable VARfind_handler(Scope scope, char *name, int strict) {
     return DICTlookup(scope->symbol_table, name);
 }
 
-int test_exp_resolve_local_identifier() {
+int test_exp_resolve_local_identifier(void) {
     Schema scope;
     Entity ent;
     Expression ent_attr, ent_attr_ref;
@@ -147,7 +147,7 @@ int test_exp_resolve_local_identifier() {
     return 0;
 }
 
-int test_entity_resolve_subtype_expr_entity() {
+int test_entity_resolve_subtype_expr_entity(void) {
     Schema scope;
     Entity ent1, ent2;
     Expression subtype_exp;
@@ -177,7 +177,7 @@ int test_entity_resolve_subtype_expr_entity() {
     return 0;
 }
 
-int test_type_resolve_entity() {
+int test_type_resolve_entity(void) {
     Schema scope;
     Type sel, ent_base;
     Entity ent;
@@ -209,7 +209,7 @@ int test_type_resolve_entity() {
     return 0;
 }
 
-int test_stmt_resolve_pcall_proc() {
+int test_stmt_resolve_pcall_proc(void) {
     Schema scope;
     Function f;
     Procedure p;
@@ -240,7 +240,7 @@ int test_stmt_resolve_pcall_proc() {
     return 0;
 }
 
-int test_scope_resolve_named_types() {
+int test_scope_resolve_named_types(void) {
     Schema scope;
     Type sel, ent_base;
     Entity ent;
@@ -275,7 +275,7 @@ int test_scope_resolve_named_types() {
     return 0;
 }
 
-int test_entity_resolve_supertypes() {
+int test_entity_resolve_supertypes(void) {
     Schema scope;
     Entity ent1, ent2;
     Symbol *ent1_id, *ent2_id, *ent1_ref;
