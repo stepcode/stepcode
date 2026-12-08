@@ -9,15 +9,20 @@ add_test(NAME build_exp2cxx
   --config $<CONFIGURATION>
   )
 
+# each test runs exp2cxx in a directory of its own, so tests run in
+# parallel do not overwrite each other's output
+file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/unique_qualifiers)
+file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/inverse_qualifiers)
+
 add_test(NAME test_exp2cxx_unique_qualifiers
-  WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+  WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/unique_qualifiers
   COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:exp2cxx>
   -DINFILE=${unitary_dir}/unique_qualifiers.exp
   -P ${CMAKE_CURRENT_SOURCE_DIR}/unique_qualifiers.cmake
  )
 
 add_test(NAME test_exp2cxx_inverse_qualifiers
-  WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+  WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/inverse_qualifiers
   COMMAND ${CMAKE_COMMAND} -DEXE=$<TARGET_FILE:exp2cxx>
   -DINFILE=${unitary_dir}/inverse_qualifiers.exp
   -P ${CMAKE_CURRENT_SOURCE_DIR}/inverse_qualifiers.cmake
