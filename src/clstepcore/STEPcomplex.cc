@@ -142,6 +142,7 @@ void STEPcomplex::Initialize( const char ** names, const char * schnm ) {
             eptr = eptr->next;
         }
         std::cerr << std::endl;
+        delete ents;
         return;
     }
 
