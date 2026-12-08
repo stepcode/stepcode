@@ -241,7 +241,7 @@ std::ofstream * STEPfile::OpenOutputFile( std::string filename ) {
         MakeBackupFile();
     }
     std::ofstream * out  = new std::ofstream( filename.c_str() );
-    if( !out ) {
+    if( !out->is_open() ) {
         _error.AppendToUserMsg( "unable to open file for output\n" );
         _error.GreaterSeverity( SEVERITY_INPUT_ERROR );
     }

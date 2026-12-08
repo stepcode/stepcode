@@ -29,6 +29,7 @@ add_stepcore_test("late_bound_entity" "stepcore;steputils;stepeditor;stepdai")
 add_stepcore_test("GetKeyword" "stepcore;steputils;stepeditor;stepdai")
 add_stepcore_test("DirObj_unreadable" "stepcore;steputils;stepeditor;stepdai")
 add_stepcore_test("EntNode_assign" "stepcore;steputils;stepeditor;stepdai")
+add_stepcore_test("STEPfile_unwritable" "stepcore;steputils;stepeditor;stepdai")
 
 # Local Variables:
 # tab-width: 8
