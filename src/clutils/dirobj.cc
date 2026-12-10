@@ -160,6 +160,10 @@ bool DirObj::Reset( const std::string & path ) {
 #else
         DIR * dir = opendir( path.c_str() );
         ClearFileList();
+        if( !dir ) {
+            // a directory we may not read
+            return false;
+        }
 
         for( struct dirent * d = readdir( dir ); d != NULL; d = readdir( dir ) ) {
             InsertFile( d->d_name, Position( d->d_name ) );

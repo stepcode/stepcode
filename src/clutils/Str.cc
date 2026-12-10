@@ -53,44 +53,41 @@ char * StrToLower( const char * strOld, char * strNew ) {
 }
 
 const char * StrToLower( const char * word, std::string & s ) {
-    char newword [BUFSIZ+1];
+    std::string newword;
     int i = 0;
 
     while( word [i] != '\0' ) {
-        newword [i] = ToLower( word [i] );
+        newword += ToLower( word [i] );
         ++i;
     }
-    newword [i] = '\0';
     s = newword;
     return const_cast<char *>( s.c_str() );
 }
 
 const char * StrToUpper( const char * word, std::string & s ) {
-    char newword [BUFSIZ+1];
+    std::string newword;
     int i = 0;
 
     while( word [i] != '\0' ) {
-        newword [i] = ToUpper( word [i] );
+        newword += ToUpper( word [i] );
         ++i;
     }
-    newword [i] = '\0';
     s = newword;
     return const_cast<char *>( s.c_str() );
 }
 
 const char * StrToConstant( const char * word, std::string & s ) {
-    char newword [BUFSIZ+1];
+    std::string newword;
     int i = 0;
 
     while( word [i] != '\0' ) {
         if( word [i] == '/' || word [i] == '.' ) {
-            newword [i] = '_';
+            newword += '_';
         } else {
-            newword [i] = ToUpper( word [i] );
+            newword += ToUpper( word [i] );
         }
         ++i;
     }
-    newword [i] = '\0';
     s = newword;
     return const_cast<char *>( s.c_str() );
 }
@@ -134,7 +131,7 @@ bool StrEndsWith( const std::string & s, const char * suf ) {
 /**
  *  Extract the next delimited string from the istream.
  */
-std::string GetLiteralStr( istream & in, ErrorDescriptor * err ) {
+std::string GetLiteralStr( std::istream & in, ErrorDescriptor * err ) {
     std::string s;
     in >> std::ws; // skip whitespace
 
@@ -245,11 +242,11 @@ char * PrettyNewName( const char * oldname ) {
 ***    not then it is an error but the bad chars are not read since you have
 ***    no way to know when to stop.
 **/
-Severity CheckRemainingInput( istream & in, ErrorDescriptor * err,
+Severity CheckRemainingInput( std::istream & in, ErrorDescriptor * err,
                               const char * typeName, // used in error message
                               const char * delimiterList ) { // e.g. ",)"
-    string skipBuf;
-    ostringstream errMsg;
+    std::string skipBuf;
+    std::ostringstream errMsg;
 
     if( in.eof() ) {
         // no error
@@ -264,7 +261,7 @@ Severity CheckRemainingInput( istream & in, ErrorDescriptor * err,
         // At most the fail bit is set, so stream can still be read.
         // Clear errors and skip whitespace.
         in.clear();
-        in >> ws;
+        in >> std::ws;
 
         if( in.eof() ) {
             // no error

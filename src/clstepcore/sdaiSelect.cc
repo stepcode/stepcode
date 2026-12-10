@@ -20,8 +20,8 @@
 #include "clstepcore/read_func.h"
 
 #ifdef  SC_LOGGING
-#include <fstream.h>
-extern ofstream * logStream;
+#include <std::fstream.h>
+extern std::ofstream * logStream;
 #endif
 
 class SDAI_Select::Storage {
@@ -209,7 +209,7 @@ SDAI_Select::SDAI_Select( const SelectTypeDescriptor * s,
     : _storage( 0 ), _type( s ), underlying_type( td ),
       base_type( td ? td->NonRefType() : UNKNOWN_TYPE ) {
 #ifdef SC_LOGGING
-    *logStream << "Exiting SDAI_Select constructor." << endl;
+    *logStream << "Exiting SDAI_Select constructor." << std::endl;
 #endif
 }
 
@@ -222,7 +222,7 @@ SDAI_Select::SDAI_Select( const SDAI_Select & other )
         _storage->CopyFrom( *other._storage );
     }
 #ifdef SC_LOGGING
-    *logStream << "Exiting SDAI_Select constructor." << endl;
+    *logStream << "Exiting SDAI_Select constructor." << std::endl;
 #endif
 }
 
@@ -614,13 +614,13 @@ Severity SDAI_Select::SelectValidLevel( const char * attrValue, ErrorDescriptor 
     SDAI_Select * tmp = NewSelect();
     Severity s = SEVERITY_NULL;
 
-    istringstream strtmp( attrValue );
+    std::istringstream strtmp( attrValue );
     s = tmp -> STEPread( strtmp, err, im );
     delete tmp;
     return s;
 }
 
-void SDAI_Select::STEPwrite_content( ostream & out, const char * currSch ) const {
+void SDAI_Select::STEPwrite_content( std::ostream & out, const char * currSch ) const {
     const void * value = ValueAddress();
     if( !underlying_type || !value ) {
         out << "$";
@@ -666,7 +666,7 @@ void SDAI_Select::STEPwrite_content( ostream & out, const char * currSch ) const
     }
 }
 
-Severity SDAI_Select::STEPread_content( istream & in, InstMgrBase * instances,
+Severity SDAI_Select::STEPread_content( std::istream & in, InstMgrBase * instances,
                                         const char * utype, int addFileId,
                                         const char * currSch ) {
     if( !underlying_type ) {
@@ -763,7 +763,7 @@ Severity SDAI_Select::StrToVal_content( const char * str, InstMgrBase * instance
             return static_cast<STEPaggregate *>( value )->StrToVal(
                 str, &_error, underlying_type->AggrElemTypeDescriptor(), instances );
         default: {
-            istringstream input( str );
+            std::istringstream input( str );
             return STEPread_content( input, instances );
         }
     }
@@ -817,7 +817,7 @@ Severity SDAI_Select::StrToVal( const char * Val, const char * selectType,
             case REAL_TYPE:
             case INTEGER_TYPE:
             default: {
-                istringstream strtmp( Val );
+                std::istringstream strtmp( Val );
                 err->GreaterSeverity( STEPread_content( strtmp ) );
                 if( _error.severity() != SEVERITY_NULL ) {
                     err->AppendFromErrorArg( &_error );
@@ -831,7 +831,7 @@ Severity SDAI_Select::StrToVal( const char * Val, const char * selectType,
 /** updated to Technical Corrigendum. DAS 2/4/97
  * This function does the following:
  */
-Severity SDAI_Select::STEPread( istream & in, ErrorDescriptor * err,
+Severity SDAI_Select::STEPread( std::istream & in, ErrorDescriptor * err,
                                 InstMgrBase * instances, const char * utype,
                                 int addFileId, const char * currSch ) {
     char c = '\0';
@@ -853,7 +853,7 @@ Severity SDAI_Select::STEPread( istream & in, ErrorDescriptor * err,
     if( utype ) {
         if( SetUnderlyingType( CanBeSet( utype, currSch ) ) ) {
             //  assign the value to the underlying type
-            in >> ws; // skip white space
+            in >> std::ws; // skip white space
             if( ( underlying_type->Type() == REFERENCE_TYPE ) &&
                     ( underlying_type->NonRefType() == sdaiSELECT ) ) {
                 // See comments below for a similar code segment.
@@ -866,7 +866,7 @@ Severity SDAI_Select::STEPread( istream & in, ErrorDescriptor * err,
         }
         return err->severity();
     }
-    in >> ws;
+    in >> std::ws;
     in >> c;
 
     /**
@@ -910,7 +910,7 @@ Severity SDAI_Select::STEPread( istream & in, ErrorDescriptor * err,
             ** selX, selX can't be the underlying type.  That can only be the
             ** case if "selX" appears first and is what we just read.
             */
-            in >> ws; // skip white space
+            in >> std::ws; // skip white space
             if( ( underlying_type->Type() == REFERENCE_TYPE ) &&
                     ( underlying_type->NonRefType() == sdaiSELECT ) ) {
                 /**
@@ -942,7 +942,7 @@ Severity SDAI_Select::STEPread( istream & in, ErrorDescriptor * err,
             }
             err->AppendToDetailMsg( Error() );
             err->GreaterSeverity( severity() );
-            in >> ws >> c;
+            in >> std::ws >> c;
             if( c != ')' ) {
                 err->AppendToDetailMsg(
                     "Bad data or missing closing ')' for SELECT type.\n" );
@@ -1137,7 +1137,7 @@ Severity SDAI_Select::STEPread( istream & in, ErrorDescriptor * err,
 
 
 /// updated to Technical Corrigendum DAS Feb 4, 1997
-void SDAI_Select::STEPwrite( ostream & out, const char * currSch )  const {
+void SDAI_Select::STEPwrite( std::ostream & out, const char * currSch )  const {
     if( !exists() ) {
         out << "$";
         return;
@@ -1177,11 +1177,11 @@ void SDAI_Select::STEPwrite( ostream & out, const char * currSch )  const {
         case REFERENCE_TYPE: // this should never happen? DAS
         default:
             out << "ERROR Should not have gone here in SDAI_Select::STEPwrite()"
-                << endl;
+                << std::endl;
     }
 }
 
-void SDAI_Select::STEPwrite_verbose( ostream & out, const char * currSch ) const {
+void SDAI_Select::STEPwrite_verbose( std::ostream & out, const char * currSch ) const {
     std::string tmp;
     out << StrToUpper( CurrentUnderlyingType()->Name( currSch ), tmp ) << "(";
     STEPwrite_content( out, currSch );
@@ -1189,9 +1189,9 @@ void SDAI_Select::STEPwrite_verbose( ostream & out, const char * currSch ) const
 }
 
 const char * SDAI_Select::STEPwrite( std::string & s, const char * currSch )  const {
-    ostringstream buf;
+    std::ostringstream buf;
     STEPwrite( buf, currSch );
-    buf << ends;  // add the terminating \0 char
+    buf << std::ends;  // add the terminating \0 char
     s = buf.str();
     return const_cast<char *>( s.c_str() );
 }

@@ -1,0 +1,12 @@
+-- an aggregate bound that names an attribute: weights in ap203 rational_b_spline_surface
+
+SCHEMA aggregate_bound_attribute;
+
+ENTITY grid;
+    u_upper : INTEGER;
+    weights_data : LIST [1:?] OF REAL;
+  DERIVE
+    weights : ARRAY [0:u_upper] OF REAL := weights_data;
+END_ENTITY;
+
+END_SCHEMA;

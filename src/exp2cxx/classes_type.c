@@ -1479,7 +1479,9 @@ char * TYPEget_express_type( const Type t ) {
 /** Initialize an upper or lower bound for an aggregate. \sa AGGRprint_init */
 void AGGRprint_bound( FILE * header, FILE * impl, const char * var_name, const char * aggr_name, const char * cname, Expression bound, int boundNr ) {
     if( bound->symbol.resolved ) {
-        if( bound->type == Type_Funcall ) {
+        if( bound->type != Type_Integer ) {
+            /* a function call, or an expression such as an attribute name,
+             * which has no u.integer value: record its text */
 	    char *bound_str = EXPRto_string(bound);
             fprintf( impl, "        %s->SetBound%dFromExpressFuncall( \"%s\" );\n", var_name, boundNr, bound_str );
             free(bound_str);
