@@ -215,8 +215,8 @@ int ReadReal( SDAI_Real & val, istream & in, ErrorDescriptor * err,
     // Read the real's value into a string so we can make sure it is properly
     // formatted. e.g. a decimal point is present. If you use the stream to
     // read the real, it won't complain if the decimal place is missing.
-    char buf[64];
-    int i = 0;
+    // the number of digits is chosen by the input: do not use a fixed buffer
+    std::string buf;
     char c;
     ErrorDescriptor e;
 
@@ -225,7 +225,7 @@ int ReadReal( SDAI_Real & val, istream & in, ErrorDescriptor * err,
     // read optional sign
     c = in.peek();
     if( c == '+' || c == '-' ) {
-        in.get( buf[i++] );
+        buf.push_back( ( char )in.get() );
         c = in.peek();
     }
 
@@ -236,13 +236,13 @@ int ReadReal( SDAI_Real & val, istream & in, ErrorDescriptor * err,
     }
     // read one or more decimal digits
     while( isdigit( c ) ) {
-        in.get( buf[i++] );
+        buf.push_back( ( char )in.get() );
         c = in.peek();
     }
 
     // read Part 21 required decimal point
     if( c == '.' ) {
-        in.get( buf[i++] );
+        buf.push_back( ( char )in.get() );
         c = in.peek();
     } else {
         // It may be the number they wanted but it is incompletely specified
@@ -253,7 +253,7 @@ int ReadReal( SDAI_Real & val, istream & in, ErrorDescriptor * err,
 
     // read optional decimal digits
     while( isdigit( c ) ) {
-        in.get( buf[i++] );
+        buf.push_back( ( char )in.get() );
         c = in.peek();
     }
 
@@ -265,12 +265,12 @@ int ReadReal( SDAI_Real & val, istream & in, ErrorDescriptor * err,
             e.AppendToDetailMsg(
                 "Reals using scientific notation must use upper case E.\n" );
         }
-        in.get( buf[i++] ); // read the E
+        buf.push_back( ( char )in.get() ); // read the E
         c = in.peek();
 
         // read optional sign
         if( c == '+' || c == '-' ) {
-            in.get( buf[i++] );
+            buf.push_back( ( char )in.get() );
             c = in.peek();
         }
 
@@ -282,13 +282,11 @@ int ReadReal( SDAI_Real & val, istream & in, ErrorDescriptor * err,
         }
         // read one or more decimal digits
         while( isdigit( c ) ) {
-            in.get( buf[i++] );
+            buf.push_back( ( char )in.get() );
             c = in.peek();
         }
     }
-    buf[i] = '\0';
-
-    istringstream in2( ( char * )buf );
+    istringstream in2( buf );
 
     // now that we have the real the stream will be able to salvage reading
     // whatever kind of format was used to represent the real.
