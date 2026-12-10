@@ -104,7 +104,7 @@ void setup() {
     RESET_FAKE(yylex);
 }
 
-int test_express_rename_resolve() {
+int test_express_rename_resolve(void) {
     Schema cur_schema, ref_schema;
     Rename *use_ref;
     Entity ent;

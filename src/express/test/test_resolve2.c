@@ -51,7 +51,7 @@ void setup() {
     RESET_FAKE(EXPRESS_fail);
 }
 
-int test_scope_resolve_expr_stmt() {
+int test_scope_resolve_expr_stmt(void) {
     Schema scope;
     Type sel, ent_base;
     Entity ent;
@@ -82,7 +82,7 @@ int test_scope_resolve_expr_stmt() {
     return 0;
 }
 
-int test_scope_resolve_subsupers() {
+int test_scope_resolve_subsupers(void) {
     Schema scope;
     Type sel, ent_base;
     Entity ent;

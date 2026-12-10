@@ -1,5 +1,6 @@
 set(express_HDRS
   express/alg.h
+  express/alloc.h
   express/basic.h
   express/caseitem.h
   express/dict.h

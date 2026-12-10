@@ -39,7 +39,7 @@ void setup() {
     RESET_FAKE(ENTITYfind_inherited_attribute)
 }
 
-int test_schema_define_ref() {
+int test_schema_define_ref(void) {
     Schema cur_schema, ref_schema;
     Rename *ref_rename;
     Symbol *cur_schema_id, *ent_ref, *ref_schema_id;
@@ -70,7 +70,7 @@ int test_schema_define_ref() {
     return 0;
 }
 
-int test_schema_define_use() {
+int test_schema_define_use(void) {
     Schema cur_schema, ref_schema;
     Rename *use_rename;
     Symbol *cur_schema_id, *ent_ref, *ref_schema_id;
@@ -105,7 +105,7 @@ int test_schema_define_use() {
  * currently this function expects OBJ_RENAME stored as OBJ_ENTITY
  * (to indicate partial reference)
  */
-int test_schema_get_entities_ref() {
+int test_schema_get_entities_ref(void) {
     Schema cur_schema, ref_schema;
     Rename *ref_rename;
     Entity ent;
@@ -154,7 +154,7 @@ ENTITY_find_attr_handler(struct Scope_ *entity, char * name, struct Symbol_** do
     return r;
 }
 
-int test_var_find() {
+int test_var_find(void) {
     Schema scope;
     Symbol *e_type_id, *attr_id;
     Entity ent;

@@ -314,9 +314,9 @@ void MemberFunctionSign( Entity entity, Linked_List neededAttr, FILE * file ) {
 
     /* API v2 keeps creator bodies out of every including translation unit. */
     if( exp2cxx_api_version == 2 ) {
-        fprintf( file, "%s * create_%s();\n\n", entnm, entnm );
+        fprintf( file, "SDAI_Application_instance * create_%s();\n\n", entnm );
     } else {
-        fprintf( file, "inline %s * create_%s() {\n    return new %s;\n}\n\n", entnm, entnm, entnm );
+        fprintf( file, "inline SDAI_Application_instance * create_%s() {\n    return new %s;\n}\n\n", entnm, entnm );
     }
 }
 
@@ -1202,8 +1202,8 @@ void ENTITYPrint_cc( const Entity entity, FILE * createall, FILE * header, FILE 
             } LISTod
         }
         fprintf( impl, "\n" );
-        fprintf( impl, "%s * create_%s() {\n    return new %s;\n}\n\n",
-                 name, name, name );
+        fprintf( impl, "SDAI_Application_instance * create_%s() {\n    return new %s;\n}\n\n",
+                 name, name );
     }
 
     LIBdescribe_entity( entity, impl, schema );
@@ -1431,7 +1431,7 @@ void ENTITYprint_classes( Entity entity, FILE * classes ) {
     fprintf( classes, "#define %s__set       SDAI_DAObject__set\n", n );
     fprintf( classes, "#define %s__set_var   SDAI_DAObject__set_var\n", n );
     if( exp2cxx_api_version == 2 ) {
-        fprintf( classes, "%s * create_%s();\n", n, n );
+        fprintf( classes, "SDAI_Application_instance * create_%s();\n", n );
         fprintf( classes, "void init_%s(Registry& reg);\n", n );
     }
 }

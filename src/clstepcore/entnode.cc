@@ -70,6 +70,9 @@ EntNode::EntNode( const char ** names ) {
  * Copies all of ent's values here.
  */
 EntNode & EntNode::operator= ( EntNode & ent ) {
+    if( &ent == this ) {
+        return *this;
+    }
     Name( ent.name );
     setmark( ent.mark );
     multSuprs( ent.multSupers );

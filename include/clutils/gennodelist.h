@@ -18,6 +18,8 @@
 #include <sc_export.h>
 #include <iostream>
 
+#include "clutils/gennode.h"
+
 //////////////////////////////////////////////////////////////////////////////
 // class GenNodeList
 // this class implements a doubly linked list by default.
