@@ -5,7 +5,6 @@
 #include <fstream>
 
 #include "judyL2Array.h"
-#include "cllazyfile/lazyFileReader.h"
 #include "cllazyfile/sectionReader.h"
 #include "cllazyfile/lazyTypes.h"
 
@@ -31,5 +30,8 @@ class SC_LAZYFILE_EXPORT headerSectionReader: public sectionReader {
 	    delete _headerInstances;
         }
 };
+
+// lazyFileReader.h includes this header through p21HeaderSectionReader.h
+#include "cllazyfile/lazyFileReader.h"
 
 #endif  //HEADERSECTIONREADER_H

@@ -282,7 +282,7 @@ void ATTRprint_access_methods_entity_logging( const char * entnm, const char * f
     if( print_logging ) {
         fprintf( file, "#ifdef SC_LOGGING\n" );
         fprintf( file, "    if( *logStream ) {\n" );
-        fprintf( file, "        logStream -> open( SCLLOGFILE, ios::app );\n" );
+        fprintf( file, "        logStream -> open( SCLLOGFILE, std::ios::app );\n" );
         fprintf( file, "        if( !( %s%s == S_ENTITY_NULL ) )\n        {\n", ( var ? "_" : "" ), ( var ? var : "x" ) );
         fprintf( file, "            *logStream << time( NULL ) << \" SDAI %s::%s() %s: \";\n", entnm, funcnm, dir );
         fprintf( file, "            *logStream << \"reference to Sdai%s entity #\"", nm );

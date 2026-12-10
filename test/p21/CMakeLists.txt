@@ -126,6 +126,56 @@ INSTANCE_TEST(${mid} FAIL "AABB('z',2,.B.,1.2);"             )
 #p21read reports no errors on this one; I'm not certain whether that is right or wrong.
 #INSTANCE_TEST(${mid} FAIL "AABB(4,.BEE.,4.5);"               )
 
+#a word longer than BUFSIZ on any platform
+set(long_word "X")
+foreach(i RANGE 13)
+  set(long_word "${long_word}${long_word}")
+endforeach(i RANGE 13)
+
+#an enumeration value longer than BUFSIZ is reported as invalid
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/long_enum_value.p21 "${P21_FILE_HEAD}${mid}${P21_FILE_MID}
+#1=B(.${long_word}.);
+${P21_FILE_TAIL}")
+add_test(test_long_enum_value ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_${mid}
+  ${CMAKE_CURRENT_BINARY_DIR}/long_enum_value.p21)
+set_tests_properties(test_long_enum_value PROPERTIES DEPENDS build_cpp_sdai_${mid} LABELS exchange_file WILL_FAIL TRUE)
+
+#an entity name longer than BUFSIZ in a complex instance is reported as invalid
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/long_complex_name.p21 "${P21_FILE_HEAD}${mid}${P21_FILE_MID}
+#1=(A()${long_word}());
+${P21_FILE_TAIL}")
+add_test(test_long_complex_name ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_${mid}
+  ${CMAKE_CURRENT_BINARY_DIR}/long_complex_name.p21)
+set_tests_properties(test_long_complex_name PROPERTIES DEPENDS build_cpp_sdai_${mid} LABELS exchange_file WILL_FAIL TRUE)
+
+#a complex instance with more entity names than the reader holds is reported
+set(many_names "")
+foreach(i RANGE 69)
+  set(many_names "${many_names}A()")
+endforeach(i RANGE 69)
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/many_complex_names.p21 "${P21_FILE_HEAD}${mid}${P21_FILE_MID}
+#1=(${many_names});
+${P21_FILE_TAIL}")
+add_test(test_many_complex_names ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_${mid}
+  ${CMAKE_CURRENT_BINARY_DIR}/many_complex_names.p21)
+set_tests_properties(test_many_complex_names PROPERTIES DEPENDS build_cpp_sdai_${mid} LABELS exchange_file
+  PASS_REGULAR_EXPRESSION "Too many entity names")
+
+#a complex instance with no entity names is reported
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/empty_complex_instance.p21 "${P21_FILE_HEAD}${mid}${P21_FILE_MID}
+#1=();
+${P21_FILE_TAIL}")
+add_test(test_empty_complex_instance ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_${mid}
+  ${CMAKE_CURRENT_BINARY_DIR}/empty_complex_instance.p21)
+set_tests_properties(test_empty_complex_instance PROPERTIES DEPENDS build_cpp_sdai_${mid} LABELS exchange_file WILL_FAIL TRUE)
+
+#a header that ends in the middle of a keyword is reported
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/truncated_header.p21 "@HEADER?;_")
+add_test(test_truncated_header ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_${mid}
+  ${CMAKE_CURRENT_BINARY_DIR}/truncated_header.p21)
+set_tests_properties(test_truncated_header PROPERTIES DEPENDS build_cpp_sdai_${mid} LABELS exchange_file WILL_FAIL TRUE
+  TIMEOUT 60)
+
 SCHEMA_CMLIST(${SC_SOURCE_DIR}/test/unitary_schemas/select_segfault_2.exp)
 add_test( test_select_segfault_2 ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/p21read_sdai_select_segfault_2
                                ${CMAKE_CURRENT_SOURCE_DIR}/select_segfault_2.stp )

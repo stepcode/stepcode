@@ -5,8 +5,8 @@
 // regenerate it.
 
 #ifdef  SC_LOGGING
-#include <fstream.h>
-extern ofstream * logStream;
+#include <std::fstream.h>
+extern std::ofstream * logStream;
 #define SCLLOGFILE "scl.log"
 #endif
 
