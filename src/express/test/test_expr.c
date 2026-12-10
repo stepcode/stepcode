@@ -64,7 +64,7 @@ void EXP_resolve_type_handler(Expression exp, Scope cxt, Type typ) {
     exp->symbol.resolved = RESOLVED;
 }
 
-int test_resolve_select_enum_member() {
+int test_resolve_select_enum_member(void) {
     Schema scope;
     Symbol *e_type_id, *enum_id, *s_type_id;
     Type enum_typ, select_typ, chk_typ;
@@ -142,7 +142,7 @@ Variable ENTITY_resolve_attr_handler(Entity ent, Symbol *grp_ref, Symbol *attr_r
     return v;   
 }
 
-int test_resolve_entity_attribute() {
+int test_resolve_entity_attribute(void) {
     Schema scope;
     Symbol *e_type_id, *attr_id;
     Entity ent;

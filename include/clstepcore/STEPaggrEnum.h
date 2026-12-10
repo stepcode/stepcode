@@ -35,7 +35,7 @@ typedef        LOGICALS  *   LogicalsH;
 typedef        LOGICALS  *   LOGICALS_ptr;
 typedef  const LOGICALS  *   LOGICALS_ptr_c;
 typedef        LOGICALS_ptr  LOGICALS_var;
-SC_CORE_EXPORT LOGICALS * create_LOGICALS();
+SC_CORE_EXPORT STEPaggregate * create_LOGICALS();
 
 
 class SC_CORE_EXPORT BOOLEANS  : public EnumAggregate {
@@ -50,7 +50,7 @@ typedef        BOOLEANS  *   BOOLEANS_ptr;
 typedef  const BOOLEANS  *   BOOLEANS_ptr_c;
 typedef        BOOLEANS_ptr  BOOLEANS_var;
 
-SC_CORE_EXPORT BOOLEANS * create_BOOLEANS();
+SC_CORE_EXPORT STEPaggregate * create_BOOLEANS();
 
 
 /**
@@ -62,15 +62,15 @@ public:
     SDAI_Enum  * node;
     //  INPUT
     virtual Severity StrToVal( const char * s, ErrorDescriptor * err );
-    virtual Severity StrToVal( istream & in, ErrorDescriptor * err );
+    virtual Severity StrToVal( std::istream & in, ErrorDescriptor * err );
 
     virtual Severity STEPread( const char * s, ErrorDescriptor * err );
-    virtual Severity STEPread( istream & in, ErrorDescriptor * err );
+    virtual Severity STEPread( std::istream & in, ErrorDescriptor * err );
 
     //  OUTPUT
     virtual const char * asStr( std::string & s );
     virtual const char * STEPwrite( std::string & s, const char * = 0 );
-    virtual void    STEPwrite( ostream & out = cout );
+    virtual void    STEPwrite( std::ostream & out = std::cout );
 
     //  CONSTRUCTORS
     EnumNode( SDAI_Enum  * e );
